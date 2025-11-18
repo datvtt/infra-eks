@@ -22,20 +22,21 @@ variable "eks_version" {
   type = string
   default = "1.33"
 }
-variable "node_group" {
-  type = object({
-    instance_types = list(string)
-    desired_size   = number
-    min_size       = number
-    max_size       = number
-    disk_size_gb   = number
-  })
-  default = {
-    instance_types = ["t3.small"]
-    desired_size   = 3
-    min_size       = 3
-    max_size       = 6
-    disk_size_gb   = 50
-  }
+variable "instance_types" {
+  type = list(string)
+  default = ["t3.small"]
+}
+variable "desired_size" {
+  type    = number
+  default = 3
 }
 
+variable "min_size" {
+  type    = number
+  default = 3
+}
+
+variable "max_size" {
+  type    = number
+  default = 6
+}
